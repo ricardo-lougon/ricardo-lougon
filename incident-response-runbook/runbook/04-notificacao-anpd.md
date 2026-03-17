@@ -79,7 +79,7 @@ A notificação deve conter **no mínimo**:
 
 **Canal oficial:** Portal Gov.br — Sistema de Peticionamento da ANPD
 
-**URL:** https://www.gov.br/anpd/pt-br/assuntos/incidentes-de-seguranca
+**URL:** (https://www.gov.br/anpd/pt-br/canais_atendimento/peticionamento-eletronico-anpd)
 
 **Passos:**
 1. Acessar o portal com certificado digital (e-CNPJ da organização)

@@ -1,0 +1,141 @@
+{
+  "_meta": {
+    "role": "Security Auditor",
+    "description": "Visão read-only ampla de toda a infraestrutura AWS para fins de auditoria de segurança. Inclui EC2, RDS, redes, IAM e todos os serviços de segurança. Sem acesso ao conteúdo de dados de negócio (objetos S3, registros de banco).",
+    "base_legal": ["LGPD Art. 46", "ISO 27001:2022 Controle 5.35 — Auditoria independente", "Res. BCB 4.893/2021 Art. 4º VIII"],
+    "review_cycle": "Trimestral",
+    "last_reviewed": "2025-07",
+    "note": "Esta role é equivalente à AWS managed policy 'SecurityAudit', porém com Deny explícito para ações destrutivas e acesso a objetos de dados.",
+    "author": "Ricardo Neves Lougon — github.com/ricardolougon"
+  },
+
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadOnlyAmploInfraestrutura",
+      "Effect": "Allow",
+      "Action": [
+        "acm:Describe*",
+        "acm:List*",
+        "cloudtrail:Describe*",
+        "cloudtrail:Get*",
+        "cloudtrail:List*",
+        "cloudtrail:LookupEvents",
+        "cloudwatch:Describe*",
+        "cloudwatch:Get*",
+        "cloudwatch:List*",
+        "config:Describe*",
+        "config:Get*",
+        "config:List*",
+        "ec2:Describe*",
+        "ec2:GetConsoleOutput",
+        "elasticloadbalancing:Describe*",
+        "guardduty:Describe*",
+        "guardduty:Get*",
+        "guardduty:List*",
+        "iam:Generate*",
+        "iam:Get*",
+        "iam:List*",
+        "kms:Describe*",
+        "kms:Get*",
+        "kms:List*",
+        "logs:Describe*",
+        "logs:Get*",
+        "logs:List*",
+        "logs:FilterLogEvents",
+        "macie2:Describe*",
+        "macie2:Get*",
+        "macie2:List*",
+        "rds:Describe*",
+        "rds:List*",
+        "s3:GetBucket*",
+        "s3:GetLifecycle*",
+        "s3:GetReplication*",
+        "s3:ListAllMyBuckets",
+        "s3:ListBucket",
+        "securityhub:Describe*",
+        "securityhub:Get*",
+        "securityhub:List*",
+        "sns:Get*",
+        "sns:List*",
+        "sqs:Get*",
+        "sqs:List*",
+        "vpc:Describe*",
+        "access-analyzer:Get*",
+        "access-analyzer:List*",
+        "access-analyzer:ValidatePolicy",
+        "organizations:Describe*",
+        "organizations:List*"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DenyAcessoConteudoDados",
+      "Effect": "Deny",
+      "Action": [
+        "s3:GetObject",
+        "s3:GetObjectAcl",
+        "s3:GetObjectVersion",
+        "rds-data:BatchExecuteStatement",
+        "rds-data:BeginTransaction",
+        "rds-data:CommitTransaction",
+        "rds-data:ExecuteSql",
+        "rds-data:ExecuteStatement",
+        "rds-data:RollbackTransaction",
+        "dynamodb:GetItem",
+        "dynamodb:BatchGetItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "secretsmanager:GetSecretValue",
+        "ssm:GetParameter",
+        "ssm:GetParameters",
+        "ssm:GetParametersByPath"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DenyKMSOperacoesCriptograficas",
+      "Effect": "Deny",
+      "Action": [
+        "kms:Decrypt",
+        "kms:Encrypt",
+        "kms:GenerateDataKey*",
+        "kms:ReEncrypt*",
+        "kms:CreateGrant",
+        "kms:ScheduleKeyDeletion",
+        "kms:DeleteAlias",
+        "kms:DisableKey"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DenyModificacaoInfraestrutura",
+      "Effect": "Deny",
+      "Action": [
+        "ec2:*",
+        "rds:*",
+        "s3:Put*",
+        "s3:Delete*",
+        "iam:Create*",
+        "iam:Delete*",
+        "iam:Attach*",
+        "iam:Detach*",
+        "iam:Put*",
+        "iam:Update*",
+        "iam:PassRole",
+        "cloudtrail:DeleteTrail",
+        "cloudtrail:StopLogging",
+        "config:DeleteConfigurationRecorder",
+        "config:StopConfigurationRecorder",
+        "guardduty:DeleteDetector",
+        "securityhub:DisableSecurityHub"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringNotEquals": {
+          "aws:RequestedRegion": "AUDIT_READ_ONLY_NO_WRITES"
+        }
+      }
+    }
+  ]
+}

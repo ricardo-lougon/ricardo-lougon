@@ -1,0 +1,81 @@
+{
+  "_meta": {
+    "name": "SCP — Proteger Logs de Auditoria contra Deleção",
+    "description": "Impede que qualquer principal (mesmo administradores) delete logs do CloudTrail, desative o Config Recorder, ou remova VPC Flow Logs. Protege a cadeia de custódia das evidências de auditoria exigidas pela LGPD e BCB 4.893.",
+    "base_legal": ["LGPD Art. 37 — registros de tratamento", "Res. BCB 4.893/2021 Art. 4º VI — retenção por 5 anos", "Marco Civil da Internet Art. 13 — retenção de logs"],
+    "apply_to": "OU raiz ou todas as OUs de produção",
+    "author": "Ricardo Neves Lougon — github.com/ricardolougon"
+  },
+
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ProtegerCloudTrail",
+      "Effect": "Deny",
+      "Action": [
+        "cloudtrail:DeleteTrail",
+        "cloudtrail:StopLogging",
+        "cloudtrail:UpdateTrail",
+        "cloudtrail:RemoveTags",
+        "cloudtrail:PutEventSelectors"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ProtegerConfigRecorder",
+      "Effect": "Deny",
+      "Action": [
+        "config:DeleteConfigurationRecorder",
+        "config:DeleteDeliveryChannel",
+        "config:StopConfigurationRecorder",
+        "config:DeleteConfigRule",
+        "config:DeleteRemediationConfiguration"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ProtegerVPCFlowLogs",
+      "Effect": "Deny",
+      "Action": [
+        "ec2:DeleteFlowLogs",
+        "logs:DeleteLogGroup",
+        "logs:DeleteLogStream",
+        "logs:DeleteRetentionPolicy"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ProtegerBucketLogsS3",
+      "Effect": "Deny",
+      "Action": [
+        "s3:DeleteObject",
+        "s3:DeleteObjectVersion",
+        "s3:PutLifecycleConfiguration",
+        "s3:DeleteBucket"
+      ],
+      "Resource": [
+        "arn:aws:s3:::*-logs*",
+        "arn:aws:s3:::*-logs*/*",
+        "arn:aws:s3:::*-auditoria*",
+        "arn:aws:s3:::*-auditoria*/*",
+        "arn:aws:s3:::*-cloudtrail*",
+        "arn:aws:s3:::*-cloudtrail*/*"
+      ]
+    },
+    {
+      "Sid": "ProtegerGuardDutyESecurityHub",
+      "Effect": "Deny",
+      "Action": [
+        "guardduty:DeleteDetector",
+        "guardduty:DisassociateFromMasterAccount",
+        "guardduty:StopMonitoringMembers",
+        "securityhub:DisableSecurityHub",
+        "securityhub:DeleteHub",
+        "securityhub:DisassociateFromMasterAccount",
+        "macie2:DisableMacie",
+        "access-analyzer:DeleteAnalyzer"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

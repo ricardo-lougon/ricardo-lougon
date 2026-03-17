@@ -1,0 +1,147 @@
+{
+  "_meta": {
+    "role": "Incident Responder (Break-Glass)",
+    "description": "Permissões elevadas e temporárias para resposta a incidentes de segurança. Esta role deve ser assumida APENAS durante incidentes ativos. Sessão máxima de 1 hora. Todo uso deve ser justificado em ticket de incidente. Qualquer uso desta role dispara alerta automático para o time de segurança.",
+    "base_legal": ["LGPD Art. 48 — obrigação de resposta a incidentes", "Res. BCB 4.893/2021 Art. 4º VIII", "ISO 27001:2022 Controle 5.26 — Resposta a incidentes"],
+    "session_duration_max": "3600 (1 hora)",
+    "review_cycle": "Após cada uso — revisão obrigatória das ações tomadas",
+    "alert": "O uso desta role aciona automaticamente um alerta SNS para o CISO e DPO",
+    "requires": "Ticket de incidente aberto com ID documentado na sessão assumida",
+    "author": "Ricardo Neves Lougon — github.com/ricardolougon"
+  },
+
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ContencaoEC2Comprometida",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:CreateSecurityGroup",
+        "ec2:AuthorizeSecurityGroupIngress",
+        "ec2:AuthorizeSecurityGroupEgress",
+        "ec2:RevokeSecurityGroupIngress",
+        "ec2:RevokeSecurityGroupEgress",
+        "ec2:ModifyInstanceAttribute",
+        "ec2:StopInstances",
+        "ec2:TerminateInstances",
+        "ec2:CreateSnapshot",
+        "ec2:DescribeInstances",
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeNetworkInterfaces",
+        "ec2:DescribeVpcs",
+        "ec2:DescribeSubnets"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "sa-east-1"
+        }
+      }
+    },
+    {
+      "Sid": "RevogacaoCredenciaisComprometidas",
+      "Effect": "Allow",
+      "Action": [
+        "iam:UpdateAccessKey",
+        "iam:DeleteAccessKey",
+        "iam:AttachUserPolicy",
+        "iam:PutUserPolicy",
+        "iam:AttachRolePolicy",
+        "iam:PutRolePolicy",
+        "iam:UpdateLoginProfile",
+        "iam:DeleteLoginProfile",
+        "iam:ListAccessKeys",
+        "iam:ListUsers",
+        "iam:ListRoles",
+        "iam:GetUser",
+        "iam:GetRole"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "PreservacaoEvidencias",
+      "Effect": "Allow",
+      "Action": [
+        "cloudtrail:LookupEvents",
+        "cloudtrail:GetTrail",
+        "cloudtrail:GetTrailStatus",
+        "logs:FilterLogEvents",
+        "logs:GetLogEvents",
+        "logs:DescribeLogGroups",
+        "logs:DescribeLogStreams",
+        "guardduty:GetFindings",
+        "guardduty:ListFindings",
+        "securityhub:GetFindings",
+        "securityhub:ListFindings",
+        "ec2:CreateSnapshot",
+        "ec2:DescribeSnapshots"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "S3IsolamentoForense",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:ListBucket",
+        "s3:GetBucketPolicy"
+      ],
+      "Resource": [
+        "arn:aws:s3:::*-forensics*",
+        "arn:aws:s3:::*-forensics*/*",
+        "arn:aws:s3:::*-incident-response*",
+        "arn:aws:s3:::*-incident-response*/*"
+      ]
+    },
+    {
+      "Sid": "GuardDutyAtualizacaoFindings",
+      "Effect": "Allow",
+      "Action": [
+        "guardduty:UpdateFindingsFeedback",
+        "guardduty:CreateIPSet",
+        "guardduty:UpdateIPSet",
+        "guardduty:CreateThreatIntelSet",
+        "guardduty:UpdateThreatIntelSet"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DenyAcoesIrreversiveisSemJustificativa",
+      "Effect": "Deny",
+      "Action": [
+        "ec2:TerminateInstances"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringNotLike": {
+          "aws:RequestTag/IncidentTicket": "*INC-*"
+        }
+      }
+    },
+    {
+      "Sid": "DenyDeleteLogs",
+      "Effect": "Deny",
+      "Action": [
+        "cloudtrail:DeleteTrail",
+        "cloudtrail:StopLogging",
+        "logs:DeleteLogGroup",
+        "logs:DeleteLogStream",
+        "s3:DeleteObject"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DenyOrganizationsEBilling",
+      "Effect": "Deny",
+      "Action": [
+        "organizations:*",
+        "account:*",
+        "billing:*",
+        "budgets:*",
+        "aws-portal:*"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

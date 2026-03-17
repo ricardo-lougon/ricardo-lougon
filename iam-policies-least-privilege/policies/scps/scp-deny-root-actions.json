@@ -1,0 +1,77 @@
+{
+  "_meta": {
+    "name": "SCP — Bloquear Ações Críticas da Conta Root",
+    "description": "Bloqueia as ações mais perigosas que poderiam ser executadas pela conta root ou por qualquer principal. Inclui: criação de access keys root, desativação de MFA, remoção de SCPs, e alterações de billing que poderiam ocultar atividades maliciosas.",
+    "base_legal": ["LGPD Art. 46 — proteção contra acessos privilegiados não autorizados", "ISO 27001:2022 Controle 5.17 — informações de autenticação", "CIS AWS Benchmark v1.4 — Controle 1.4 e 1.5"],
+    "apply_to": "OU raiz — bloqueia em TODAS as contas da organização",
+    "warning": "NÃO aplicar na conta de gerenciamento da organização sem testar antes.",
+    "author": "Ricardo Neves Lougon — github.com/ricardolougon"
+  },
+
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "BloquearAccessKeyRoot",
+      "Effect": "Deny",
+      "Action": [
+        "iam:CreateAccessKey"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:PrincipalType": "Root"
+        }
+      }
+    },
+    {
+      "Sid": "BloquearRemocaoMFARoot",
+      "Effect": "Deny",
+      "Action": [
+        "iam:DeleteVirtualMFADevice",
+        "iam:DeactivateMFADevice"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:PrincipalType": "Root"
+        }
+      }
+    },
+    {
+      "Sid": "BloquearRemocaoSCPs",
+      "Effect": "Deny",
+      "Action": [
+        "organizations:DetachPolicy",
+        "organizations:DeletePolicy",
+        "organizations:DisablePolicyType",
+        "organizations:LeaveOrganization"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "BloquearAlteracoesBillingOcultas",
+      "Effect": "Deny",
+      "Action": [
+        "aws-portal:ModifyBilling",
+        "aws-portal:ModifyPaymentMethods",
+        "budgets:DeleteBudgetAction",
+        "budgets:UpdateBudgetAction"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "BloquearCriacaoContasSemTag",
+      "Effect": "Deny",
+      "Action": [
+        "organizations:CreateAccount",
+        "organizations:CreateGovCloudAccount"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "Null": {
+          "aws:RequestTag/Owner": "true"
+        }
+      }
+    }
+  ]
+}

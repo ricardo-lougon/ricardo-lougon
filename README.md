@@ -40,7 +40,7 @@ Compliance             →  LGPD · ISO 27001:2022 · NIST CSF 2.0 · CIS AWS Be
 |---|---|
 | 🔐 [aws-security-playbook-lgpd](https://github.com/ricardo-lougon/AWS-Certified-Cloud-Practitioner/blob/main/aws-security-playbook-lgpd/README.md) | Playbook técnico-jurídico: 26 controles AWS mapeados à LGPD |
 | 📋 [iam-policies-least-privilege](https://github.com/ricardo-lougon/AWS-Certified-Cloud-Practitioner/blob/main/iam-policies-least-privilege/README.md) | Políticas IAM prontas para uso: menor privilégio, SCPs, root controls |
-| 🏗️ [vpc-three-tier-sa-east-1](https://github.com/ricardolougon/vpc-three-tier-sa-east-1) | Arquitetura VPC three-tier com residência de dados em sa-east-1 |
+| 🏗️ [vpc-three-tier-sa-east-1](https://github.com/ricardo-lougon/AWS-Certified-Cloud-Practitioner/blob/main/vpc-three-tier-sa-east-1/README.md) | Arquitetura VPC three-tier com residência de dados em sa-east-1 |
 | 📊 [compliance-checklist-aws](https://github.com/ricardolougon/compliance-checklist-aws) | Checklist LGPD × AWS com rastreamento de base legal |
 | 🚨 [incident-response-runbook](https://github.com/ricardo-lougon/AWS-Certified-Cloud-Practitioner/tree/main/incident-response-runbook) | Runbook de resposta a incidentes com notificação ANPD em 72h |
 

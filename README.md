@@ -61,7 +61,7 @@ Compliance             →  LGPD · ISO 27001:2022 · NIST CSF 2.0 · CIS AWS Be
 
 ## 📬 Contato
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-ricardolougon-0A66C2?style=flat&logo=linkedin)]([https://linkedin.com/in/ricardolougon](https://www.linkedin.com/in/ricardo-lougon-738426287/))
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-ricardolougon-0A66C2?style=flat&logo=linkedin)](https://www.linkedin.com/in/ricardo-lougon-738426287/)
 [![GitHub](https://img.shields.io/badge/GitHub-ricardolougon-181717?style=flat&logo=github)](https://github.com/ricardolougon)
 
 📍 Vila Velha, ES · Aberto a posições remotas

@@ -1,0 +1,27 @@
+# =============================================================================
+# terraform.tfvars.example — Copiar para terraform.tfvars e preencher
+# NÃO commitar terraform.tfvars no repositório (adicionar ao .gitignore)
+# =============================================================================
+
+aws_region   = "sa-east-1"  # NÃO ALTERAR — obrigatório LGPD Art. 33
+project_name = "meu-projeto"
+environment  = "prod"
+owner        = "time-de-segurança@empresa.com.br"
+
+# CIDRs (ajustar conforme necessidade)
+vpc_cidr                   = "10.0.0.0/16"
+subnet_public_a_cidr       = "10.0.1.0/24"
+subnet_public_b_cidr       = "10.0.4.0/24"
+subnet_private_app_a_cidr  = "10.0.2.0/24"
+subnet_private_app_b_cidr  = "10.0.5.0/24"
+subnet_private_data_a_cidr = "10.0.3.0/24"
+subnet_private_data_b_cidr = "10.0.6.0/24"
+
+# Portas (ajustar conforme stack)
+app_port = 8080   # Porta da sua aplicação
+db_port  = 5432   # PostgreSQL=5432, MySQL=3306, MSSQL=1433
+
+# Retenção de Flow Logs
+# BCB 4.893 exige 5 anos = 1825 dias para setor financeiro
+# LGPD recomenda prazo adequado ao risco
+flow_logs_retention_days = 365  # 1 ano online + mover para S3 Glacier via lifecycle

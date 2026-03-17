@@ -80,7 +80,7 @@ H+72+  Erradicação, recuperação e relatório final
 
 **Ricardo Neves Lougon**  
 Bacharel em Direito · Especialista AWS Security · Compliance Cloud  
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-ricardolougon-0A66C2?style=flat&logo=linkedin)](https://linkedin.com/in/ricardolougon)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-ricardolougon-0A66C2?style=flat&logo=linkedin)](https://www.linkedin.com/in/ricardo-lougon-738426287/)
 [![Playbook](https://img.shields.io/badge/Ver%20também-AWS%20Security%20Playbook%20LGPD-2E4057?style=flat)](https://github.com/ricardo-lougon/AWS-Certified-Cloud-Practitioner/blob/main/aws-security-playbook-lgpd/README.md)
 
 ---

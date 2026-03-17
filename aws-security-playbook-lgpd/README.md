@@ -86,7 +86,7 @@ As políticas IAM/SCP fornecidas são **exemplos** — devem ser revisadas e ada
 
 **Ricardo Neves Lougon**  
 Bacharel em Direito · Especialista AWS Security · Compliance Cloud  
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-ricardolougon-0A66C2?style=flat&logo=linkedin)](https://www.linkedin.com/in/ricardo-lougon-738426287/))
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-ricardolougon-0A66C2?style=flat&logo=linkedin)](https://linkedin.com/in/ricardolougon)
 
 ---
 

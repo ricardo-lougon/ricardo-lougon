@@ -133,7 +133,7 @@ terraform apply
 **Ricardo Neves Lougon**  
 Bacharel em Direito · Especialista AWS Security · Compliance Cloud  
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-ricardolougon-0A66C2?style=flat&logo=linkedin)](https://www.linkedin.com/in/ricardolougon/)
-[![Playbook](https://img.shields.io/badge/Ver%20também-AWS%20Security%20Playbook%20LGPD-2E4057?style=flat)](https://github.com/ricardo-lougon/AWS-Certified-Cloud-Practitioner/blob/main/aws-security-playbook-lgpd/README.md)
+[![Playbook](https://img.shields.io/badge/Ver%20também-AWS%20Security%20Playbook%20LGPD-2E4057?style=flat)](https://github.com/ricardo-lougon/aws-security-playbook-lgpd/blob/main/README.md)
 
 ---
 

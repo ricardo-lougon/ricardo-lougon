@@ -1,71 +1,89 @@
 # Ricardo Neves Lougon
 
-**`Bacharel em Direito × Especialista AWS Security`**
+**`Direito × Cloud Security × GRC`**
 
-> Traduzo obrigações legais em controles técnicos auditáveis na nuvem AWS.  
-> O perfil que conecta o jurídico com a engenharia — sem intermediários.
+> Bacharel em Direito com atuação prática na interseção entre governança, segurança em nuvem e proteção de dados.
+> Desenvolvo laboratórios, políticas, checklists e runbooks para transformar requisitos de segurança e conformidade em controles técnicos verificáveis.
 
 ---
 
-## ⚖️ × ☁️ O Diferencial
+## ⚖️ × ☁️ Área de atuação
 
-A maioria dos profissionais de segurança cloud **não tem formação jurídica**.  
-A maioria dos juristas de dados **não implementa controles técnicos**.
-
-Meu perfil une os dois mundos:
-
-| Eu leio... | Eu implemento... |
+| Referência | Aplicação técnica no portfólio |
 |---|---|
-| Art. 46 da LGPD (medidas de segurança) | Políticas IAM de menor privilégio + SCPs |
-| Res. BCB 4.893/2021 (segurança cibernética) | AWS Security Hub + CloudTrail multi-region |
-| ISO 27001:2022 (controles de acesso) | RBAC + MFA obrigatório + Access Analyzer |
-| Notificação ANPD em 72h | Runbook de Resposta a Incidentes (7 etapas) |
+| LGPD, especialmente medidas de segurança e prestação de contas | IAM, registros de auditoria, criptografia, segmentação e resposta a incidentes |
+| Resolução CD/ANPD nº 15/2024 | Fluxo de avaliação e comunicação de incidentes que possam acarretar risco ou dano relevante |
+| ISO/IEC 27001:2022 e NIST CSF 2.0 | Organização de controles, evidências, riscos e planos de remediação |
+| Princípio do menor privilégio | Estudos e templates de IAM, boundaries, SCPs e revisão periódica de acessos |
+
+> **Prazo regulatório:** quando o incidente puder acarretar risco ou dano relevante, a comunicação pelo controlador à ANPD e aos titulares deve ocorrer, em regra, em até **3 dias úteis**, ressalvados prazos específicos previstos em legislação aplicável.
 
 ---
 
-## 🛡️ Stack de Segurança AWS
+## 🛡️ Tecnologias e práticas
 
-```
-Identidade & Acesso    →  IAM · SCPs · RBAC · MFA · Access Analyzer · AWS Organizations
-Monitoramento          →  CloudTrail · AWS Config · Security Hub · GuardDuty · Macie
-Rede & Dados           →  VPC · Security Groups · NACLs · PrivateLink · KMS · TLS 1.2+
-Compliance             →  LGPD · ISO 27001:2022 · NIST CSF 2.0 · CIS AWS Benchmark · PCI DSS
+```text
+Identidade e acesso   → IAM · Roles · SCPs · MFA · Access Analyzer · AWS Organizations
+Detecção e auditoria  → CloudTrail · AWS Config · Security Hub · GuardDuty · CloudWatch
+Rede e proteção       → VPC · Security Groups · NACLs · VPC Endpoints · KMS · TLS
+Governança e GRC      → LGPD · ISO/IEC 27001 · NIST CSF · CIS Benchmarks · evidências
+Automação             → AWS CLI · Bash · PowerShell · Terraform · CloudFormation
 ```
 
 ---
 
-## 📁 Repositórios
+## 📁 Repositórios em destaque
 
-| Repositório | Descrição |
+| Repositório | Escopo e condição de uso |
 |---|---|
-| 🔐 [aws-security-playbook-lgpd](https://github.com/ricardo-lougon/aws-security-playbook-lgpd/blob/main/README.md) | Playbook técnico-jurídico: 26 controles AWS mapeados à LGPD |
-| 📋 [iam-policies-least-privilege](https://github.com/ricardo-lougon/iam-policies-least-privilege/blob/main/README.md) | Políticas IAM prontas para uso: menor privilégio, SCPs, root controls |
-| 🏗️ [vpc-three-tier-sa-east-1](https://github.com/ricardo-lougon/vpc-three-tier-sa-east-1/blob/main/README.md) | Arquitetura VPC three-tier com residência de dados em sa-east-1 |
-| 📊 [compliance-checklist-aws](https://github.com/ricardo-lougon/compliance-checklist-aws/blob/main/README.md) | Checklist LGPD × AWS com rastreamento de base legal |
-| 🚨 [incident-response-runbook](https://github.com/ricardo-lougon/incident-response-runbook/blob/main/README.md) | Runbook de resposta a incidentes com notificação ANPD em 72h |
+| 🔐 [aws-security-playbook-lgpd](https://github.com/ricardo-lougon/aws-security-playbook-lgpd) | Material técnico-jurídico educacional para relacionar controles AWS e proteção de dados; requer adaptação ao contexto da organização. |
+| 📋 [iam-policies-least-privilege](https://github.com/ricardo-lougon/iam-policies-least-privilege) | Estudos e templates de IAM e SCP. As políticas devem ser validadas em sandbox e revisadas antes de qualquer implantação. |
+| 🏗️ [vpc-three-tier-sa-east-1](https://github.com/ricardo-lougon/vpc-three-tier-sa-east-1) | Arquitetura de referência three-tier em `sa-east-1`; a escolha de região depende de requisitos técnicos, contratuais, regulatórios e de risco. |
+| 📊 [compliance-checklist-aws](https://github.com/ricardo-lougon/compliance-checklist-aws) | Checklists técnicos de apoio à avaliação de controles; não substituem auditoria formal nem parecer jurídico. |
+| 🚨 [incident-response-runbook](https://github.com/ricardo-lougon/incident-response-runbook) | Runbook educacional para triagem, contenção, preservação de evidências e avaliação de comunicação à ANPD. |
+| 🧪 [aws-restart-labs](https://github.com/ricardo-lougon/aws-restart-labs) | Documentação e evidências de laboratórios práticos realizados durante o programa AWS re/Start. |
 
 ---
 
 ## 🎓 Formação
 
-- ⚖️ **Bacharelado em Direito** — Compliance, LGPD/GDPR, contratos de tecnologia
+- ⚖️ **Bacharelado em Direito** — Compliance, proteção de dados e contratos de tecnologia
 - 🤖 **Pós-Graduação em Inteligência Artificial** — Faculdade Líbano · 720h · 2025
 - 💼 **MBA em Gestão da Tecnologia da Informação** — Faculdade Líbano · 720h · 2025
 
-### Certificações AWS em andamento
-- [ ] AWS Certified Cloud Practitioner *(45 dias)*
-- [ ] AWS Certified Solutions Architect – Associate *(120 dias)*
-- [ ] AWS Certified Security – Specialty *(planejada)*
+### Estudos e certificações AWS
+
+- AWS Certified Cloud Practitioner — preparação em andamento
+- AWS Certified Solutions Architect – Associate — preparação planejada
+- AWS Certified Security – Specialty — trilha de estudos planejada
+
+---
+
+## ⚠️ Uso responsável
+
+Os repositórios deste perfil são materiais de estudo e referência. Antes de executar comandos ou implantar políticas:
+
+1. use conta e ambiente de sandbox;
+2. revise permissões, recursos, região e identificadores;
+3. mantenha backup e plano de reversão;
+4. execute validações estáticas e testes controlados;
+5. obtenha revisão técnica e jurídica compatível com o contexto da organização.
+
+---
+
+## 📚 Referência regulatória
+
+- [Comunicação de Incidente de Segurança — ANPD](https://www.gov.br/anpd/pt-br/canais_atendimento/agente-de-tratamento/comunicado-de-incidente-de-seguranca-cis)
 
 ---
 
 ## 📬 Contato
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-ricardolougon-0A66C2?style=flat&logo=linkedin)](https://www.linkedin.com/in/ricardolougon/)
-[![GitHub](https://img.shields.io/badge/GitHub-ricardolougon-181717?style=flat&logo=github)](https://github.com/ricardo-lougon/ricardo-lougon)
+[![GitHub](https://img.shields.io/badge/GitHub-ricardo--lougon-181717?style=flat&logo=github)](https://github.com/ricardo-lougon)
 
 📍 Vila Velha, ES · Aberto a posições remotas
 
 ---
 
-*Compliance Cloud · AWS Security · IAM · LGPD · GRC · Zero Trust · Direito Digital*
+*Cloud Security · IAM · GRC · LGPD · AWS · Governança · Direito Digital*
